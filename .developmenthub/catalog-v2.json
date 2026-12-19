@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "project": "tabletop-forge",
+  "tasks": [
+    {
+      "id": "frontend-test",
+      "capability": "frontend-test",
+      "resources": {
+        "cpu_milli": 2000,
+        "memory_mib": 2048,
+        "timeout_seconds": 1200
+      },
+      "depends_on": []
+    },
+    {
+      "id": "frontend-build",
+      "capability": "frontend-build",
+      "resources": {
+        "cpu_milli": 2000,
+        "memory_mib": 2048,
+        "timeout_seconds": 1200
+      },
+      "depends_on": []
+    },
+    {
+      "id": "browser-test",
+      "capability": "browser-test",
+      "resources": {
+        "cpu_milli": 2000,
+        "memory_mib": 2048,
+        "timeout_seconds": 900
+      },
+      "depends_on": [
+        "frontend-build",
+        "frontend-test"
+      ]
+    }
+  ]
+}
